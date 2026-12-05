@@ -18,32 +18,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Godot 4.3
-        uses: chickensoft-games/setup-godot@v2
+      - name: Build with Godot
+        uses: Kaniqo/godot-build@v1
         with:
-          version: "4.3"
-          channel: "stable"
+          godot_version: "4.3"
+          export_name: "Windows Desktop"
+          export_path: builds/ExtractionProtocol_WHYNOYZZE.exe
           cache: true
-
-      - name: Download Export Templates
-        run: |
-          # Download and install export templates manually
-          $version = "4.3"
-          $url = "https://github.com/godotengine/godot-builds/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz"
-          $dest = "$env:APPDATA\Godot\export_templates\$version.stable"
-          Write-Host "Downloading export templates from $url"
-          Write-Host "Destination: $dest"
-          if (-not (Test-Path $dest)) {
-            New-Item -ItemType Directory -Force -Path $dest | Out-Null
-          }
-          $zipPath = "$env:TEMP\export_templates.tpz"
-          Invoke-WebRequest -Uri $url -OutFile $zipPath -UseBasicParsing
-          Expand-Archive -Path $zipPath -DestinationPath $dest -Force
-          Write-Host "Export templates installed to $dest"
-
-      - name: Build EXE
-        run: |
-          godot --headless --export-release "Windows Desktop" builds/ExtractionProtocol_WHYNOYZZE.exe
 
       - name: Verify EXE exists
         run: |
@@ -52,14 +33,7 @@ jobs:
             Write-Host "✅ EXE создан: $([math]::Round($size, 1)) MB"
           } else {
             Write-Host "❌ EXE не найден!"
-            Write-Host "Содержимое builds:"
             Get-ChildItem builds -Recurse -ErrorAction SilentlyContinue
-            Write-Host "Проверка export templates:"
-            $ver = "4.3"
-            $tpl = "$env:APPDATA\Godot\export_templates\$ver.stable"
-            Write-Host "Template path: $tpl"
-            Write-Host "Exists: $(Test-Path $tpl)"
-            if (Test-Path $tpl) { Get-ChildItem $tpl }
             exit 1
           }
 
