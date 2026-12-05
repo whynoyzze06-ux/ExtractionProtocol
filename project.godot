@@ -1,0 +1,47 @@
+[application]
+
+config/name="Extraction Protocol"
+config/description="Extraction-driven sandbox heist game"
+config/icon="res://assets/icon.svg"
+
+run/main_scene="res://scenes/main/Main.tscn"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/resizable=true
+window/size/fullscreen_mode=2
+window/title="Extraction Protocol - WHYNOYZZE PRODUCTION"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+rendering_2d/batch_rectangles=true
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[input]
+
+move_up = { "deadzone": 0.5, "events": [ { "type": "Key", "keycode": "W" }, { "type": "JoyAxis", "axis": 1 } ] }
+move_down = { "deadzone": 0.5, "events": [ { "type": "Key", "keycode": "S" }, { "type": "JoyAxis", "axis": 1, "inverted": true } ] }
+move_left = { "deadzone": 0.5, "events": [ { "type": "Key", "keycode": "A" }, { "type": "JoyAxis", "axis": 0 } ] }
+move_right = { "deadzone": 0.5, "events": [ { "type": "Key", "keycode": "D" }, { "type": "JoyAxis", "axis": 0, "inverted": true } ] }
+interact = { "events": [ { "type": "Key", "keycode": "E" }, { "type": "JoyButton", "button": 0 } ] }
+sprint = { "events": [ { "type": "Key", "keycode": "Shift" }, { "type": "JoyButton", "button": 4 } ] }
+drop_item = { "events": [ { "type": "Key", "keycode": "Q" } ] }
+open_menu = { "events": [ { "type": "Key", "keycode": "Escape" }, { "type": "JoyButton", "button": 7 } ] }
+switch_role = { "events": [ { "type": "Key", "keycode": "Tab" } ] }
+
+[autoload]
+
+GameManager="*res://scripts/core/GameManager.gd"
+SaveSystem="*res://scripts/core/SaveSystem.gd"
+AudioManager="*res://scripts/core/AudioManager.gd"
+UIManager="*res://scripts/ui/UIManager.gd"
+
+[editor]
+
+run/editor/run_on_save=false

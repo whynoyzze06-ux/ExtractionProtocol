@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3 uid://uid2]
+
+[ext_resource type="Script" path="res://scripts/world/WorldItem.gd" id="1"]
+
+[node name="WorldItem" type="Area2D" script=ExtResource("1")]
+z_index = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = null
+offset = Vector2(-12, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+disabled = true
+
+[node name="PickupArea" type="Area2D" parent="."]
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="PickupShape" type="CollisionShape2D" parent="PickupArea"]
+shape = RectangleShape2D {
+x = 32.0
+y = 32.0
+}
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims = {
+"bob": {
+length: 2.0,
+loop: true,
+tracks: [{
+type: "value",
+path: NodePath("position:y"),
+interp: 1,
+loop_wrap: true,
+imported: false,
+enabled: true,
+keys: {
+0: 0.0,
+1.0: 3.0,
+2.0: 0.0
+}
+}]
+}
+}

@@ -1,0 +1,90 @@
+[gd_scene load_steps=4 format=3 uid://uid3]
+
+[ext_resource type="Script" path="res://scripts/world/HeistTarget.gd" id="1"]
+
+[sub_resource type="Gradient" id="Gradient_1"]
+colors = { 0: Color( 1, 1, 1, 0 ), 1: Color( 1, 1, 1, 1 ) }
+
+[node name="HeistTarget" type="Area2D" script=ExtResource("1")]
+z_index = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+offset = Vector2(-24, -48)
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -60.0
+offset_right = -10.0
+offset_bottom = -45.0
+min_value = 0.0
+max_value = 100.0
+value = 0.0
+horizontal_alignment = 1
+
+[node name="InteractionArea" type="Area2D" parent="."]
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="InteractionShape" type="CollisionShape2D" parent="InteractionArea"]
+shape = RectangleShape2D {
+x = 40.0
+y = 40.0
+}
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims = {
+"glow": {
+length: 0.5,
+loop: true,
+tracks: [{
+type: "value",
+path: NodePath("Sprite2D:modulate:a"),
+interp: 1,
+loop_wrap: true,
+imported: false,
+enabled: true,
+keys: {
+0: 1.0,
+0.25: 0.5,
+0.5: 1.0
+}
+}]
+},
+"completed": {
+length: 1.0,
+loop: false,
+tracks: [{
+type: "value",
+path: NodePath("Sprite2D:modulate:a"),
+interp: 1,
+loop_wrap: true,
+imported: false,
+enabled: true,
+keys: {
+0: 1.0,
+0.5: 0.0,
+1.0: 1.0
+}
+}]
+},
+"reset": {
+length: 0.5,
+loop: false,
+tracks: [{
+type: "value",
+path: NodePath("Sprite2D:modulate:a"),
+interp: 1,
+loop_wrap: true,
+imported: false,
+enabled: true,
+keys: {
+0: 0.5,
+0.5: 1.0
+}
+}]
+}
+}

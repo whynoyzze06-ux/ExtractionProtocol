@@ -1,0 +1,21 @@
+# Godot 4
+.import/
+export_presets.cfg
+builds/
+*.uid
+*.translation
+
+# OS/Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.log
+
+# Build artifacts
+*.exe
+*.pck
+*.zip

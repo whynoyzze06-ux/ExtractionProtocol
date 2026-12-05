@@ -1,0 +1,55 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:  # Ручной запуск из веб-интерфейса
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Windows Build
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Godot 4
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: "4.3"
+          channel: "stable"
+
+      - name: Download Export Templates
+        run: |
+          godot --headless --export-release "Windows Desktop" builds/ExtractionProtocol_WHYNOYZZE.exe
+
+      - name: Verify EXE exists
+        run: |
+          if (Test-Path "builds/ExtractionProtocol_WHYNOYZZE.exe") {
+            $size = (Get-Item "builds/ExtractionProtocol_WHYNOYZZE.exe").Length / 1MB
+            Write-Host "✅ EXE создан: $([math]::Round($size, 1)) MB"
+          } else {
+            Write-Host "❌ EXE не найден!"
+            exit 1
+          }
+
+      - name: Upload EXE as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ExtractionProtocol-WHYNOYZZE-Windows
+          path: builds/ExtractionProtocol_WHYNOYZZE.exe
+          retention-days: 30
+
+      - name: Create Release (on tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: builds/ExtractionProtocol_WHYNOYZZE.exe
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

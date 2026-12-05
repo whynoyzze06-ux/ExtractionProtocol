@@ -1,0 +1,62 @@
+[gd_scene load_steps=5 format=3 uid://uid1]
+
+[ext_resource type="Script" path="res://scripts/player/Player.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+x = 16.0
+y = 24.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+x = 24.0
+y = 16.0
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1"]
+width = 32
+height = 48
+fill = 1
+gradient = Gradient( colors: { 0: Color( 0.8, 0.8, 0.8, 1 ), 1: Color( 0.4, 0.4, 0.4, 1 ) } )
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1"]
+anims = {
+"idle_down": { "speed": 0.0, "frames": [ { "texture": SubResource( "GradientTexture2D_1" ) } ], "loop": false },
+"idle_up": { "speed": 0.0, "frames": [ { "texture": SubResource( "GradientTexture2D_1" ) } ], "loop": false },
+"idle_left": { "speed": 0.0, "frames": [ { "texture": SubResource( "GradientTexture2D_1" ) } ], "loop": false },
+"idle_right": { "speed": 0.0, "frames": [ { "texture": SubResource( "GradientTexture2D_1" ) } ], "loop": false },
+"walk_down": { "speed": 8.0, "frames": [ { "texture": SubResource( "GradientTexture2D_1" ) }, { "texture": SubResource( "GradientTexture2D_1" ) } ], "loop": true },
+"walk_up": { "speed": 8.0, "frames": [ { "texture": SubResource( "GradientTexture2D_1" ) }, { "texture": SubResource( "GradientTexture2D_1" ) } ], "loop": true },
+"walk_left": { "speed": 8.0, "frames": [ { "texture": SubResource( "GradientTexture2D_1" ) }, { "texture": SubResource( "GradientTexture2D_1" ) } ], "loop": true },
+"walk_right": { "speed": 8.0, "frames": [ { "texture": SubResource( "GradientTexture2D_1" ) }, { "texture": SubResource( "GradientTexture2D_1" ) } ], "loop": true },
+"run_down": { "speed": 12.0, "frames": [ { "texture": SubResource( "GradientTexture2D_1" ) }, { "texture": SubResource( "GradientTexture2D_1" ) } ], "loop": true },
+"run_up": { "speed": 12.0, "frames": [ { "texture": SubResource( "GradientTexture2D_1" ) }, { "texture": SubResource( "GradientTexture2D_1" ) } ], "loop": true },
+"run_left": { "speed": 12.0, "frames": [ { "texture": SubResource( "GradientTexture2D_1" ) }, { "texture": SubResource( "GradientTexture2D_1" ) } ], "loop": true },
+"run_right": { "speed": 12.0, "frames": [ { "texture": SubResource( "GradientTexture2D_1" ) }, { "texture": SubResource( "GradientTexture2D_1" ) } ], "loop": true }
+}
+
+[node name="Player" type="CharacterBody2D" script=ExtResource("1")]
+position = Vector2(640, 360)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1")
+animation = "idle_down"
+z_index = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 2
+
+[node name="InteractionShape" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Light2D" type="Light2D" parent="."]
+enabled = true
+texture = null
+height = 100.0
+energy = 0.3
+color = Color(1, 1, 0.8, 1)
+z_index = -1
+item_cull_mask = 1

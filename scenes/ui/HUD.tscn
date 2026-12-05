@@ -1,0 +1,113 @@
+[gd_scene load_steps=3 format=3 uid://uid6]
+
+[ext_resource type="Script" path="res://scripts/ui/HUD.gd" id="1"]
+
+[node name="HUD" type="CanvasLayer" script=ExtResource("1")]
+layer = 10
+
+[node name="MoneyContainer" type="HBoxContainer" parent="."]
+anchors_preset = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 500.0
+offset_bottom = 80.0
+
+[node name="MoneyLabel" type="Label" parent="MoneyContainer"]
+text = "$0"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+
+[node name="SecureMoneyLabel" type="Label" parent="MoneyContainer"]
+text = "Чистые: $0"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+add_theme_color_override("font_color", Color(0.3, 1, 0.3))
+
+[node name="DirtyMoneyLabel" type="Label" parent="MoneyContainer"]
+text = "Грязные: $0"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+add_theme_color_override("font_color", Color(1, 0.6, 0.2))
+visible = false
+
+[node name="HeatContainer" type="VBoxContainer" parent="."]
+anchors_preset = 1
+offset_left = 20.0
+offset_top = 100.0
+offset_right = 300.0
+offset_bottom = 160.0
+
+[node name="HeatLabel" type="Label" parent="HeatContainer"]
+text = "Уровень розыска: 0%"
+theme_override_font_sizes/font_size = 14
+
+[node name="HeatBar" type="ProgressBar" parent="HeatContainer"]
+min_value = 0.0
+max_value = 100.0
+value = 0.0
+
+[node name="RoleContainer" type="HBoxContainer" parent="."]
+anchors_preset = 1
+offset_left = 20.0
+offset_top = 180.0
+offset_right = 300.0
+offset_bottom = 220.0
+
+[node name="RoleLabel" type="Label" parent="RoleContainer"]
+text = "Роль: Гражданский"
+theme_override_font_sizes/font_size = 18
+
+[node name="BackpackContainer" type="HBoxContainer" parent="."]
+anchors_preset = 1
+offset_left = 20.0
+offset_top = 240.0
+offset_right = 300.0
+offset_bottom = 280.0
+
+[node name="BackpackLabel" type="Label" parent="BackpackContainer"]
+text = "Рюкзак: 0/20"
+theme_override_font_sizes/font_size = 16
+
+[node name="StaminaContainer" type="VBoxContainer" parent="."]
+anchors_preset = 1
+offset_left = 20.0
+offset_top = 300.0
+offset_right = 300.0
+offset_bottom = 350.0
+
+[node name="StaminaLabel" type="Label" parent="StaminaContainer"]
+text = "Выносливость"
+theme_override_font_sizes/font_size = 14
+
+[node name="StaminaBar" type="ProgressBar" parent="StaminaContainer"]
+min_value = 0.0
+max_value = 100.0
+value = 100.0
+
+[node name="DistrictContainer" type="HBoxContainer" parent="."]
+anchors_preset = 5
+offset_left = 500.0
+offset_top = 20.0
+offset_right = 780.0
+offset_bottom = 60.0
+
+[node name="DistrictLabel" type="Label" parent="DistrictContainer"]
+text = "Район: Downtown [Спокоен]"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+
+[node name="MinimapContainer" type="Panel" parent="."]
+anchors_preset = 9
+offset_left = 1060.0
+offset_top = 20.0
+offset_right = 1260.0
+offset_bottom = 220.0
+
+[node name="Minimap" type="TextureRect" parent="MinimapContainer"]
+anchors_preset = 15
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+expand_mode = 2
+stretch_mode = 1

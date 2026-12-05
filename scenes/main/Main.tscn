@@ -1,0 +1,125 @@
+[gd_scene load_steps=10 format=3 uid://uid5]
+
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/HeistTarget.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/world/Hideout.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/ui/HUD.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/ui/HeistUI.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/ui/InventoryUI.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/ui/HideoutUI.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/main/Main.gd" id="9"]
+
+[node name="Main" type="Node2D" script=ExtResource("9")]
+
+[node name="Background" type="TileMap" parent="."]
+layers = [0]
+tile_set = TileSet {
+format = 1
+tiles = {
+0: {
+atlas_coords = Vector2i(0, 0)
+texture = Texture2D {
+width = 64
+height = 64
+}
+}
+}
+}
+
+[node name="WorldObjects" type="Node2D" parent="."]
+
+[node name="HeistTargets" type="Node2D" parent="WorldObjects"]
+
+[node name="Safe_Downtown" type="Node2D" parent="WorldObjects/HeistTargets" instance=ExtResource("2")]
+position = Vector2(200, 200)
+heist_type = "safe"
+district = "downtown"
+base_payout = 5000
+heat_gain = 15
+
+[node name="Alarm_Downtown" type="Node2D" parent="WorldObjects/HeistTargets" instance=ExtResource("2")]
+position = Vector2(300, 200)
+heist_type = "alarm"
+district = "downtown"
+base_payout = 2000
+heat_gain = 10
+
+[node name="Cargo_Industrial" type="Node2D" parent="WorldObjects/HeistTargets" instance=ExtResource("2")]
+position = Vector2(900, 500)
+heist_type = "cargo"
+district = "industrial"
+base_payout = 8000
+heat_gain = 25
+
+[node name="Safe_Financial" type="Node2D" parent="WorldObjects/HeistTargets" instance=ExtResource("2")]
+position = Vector2(1100, 150)
+heist_type = "safe"
+district = "financial"
+base_payout = 15000
+heat_gain = 35
+
+[node name="Fence_Docks" type="Node2D" parent="WorldObjects/HeistTargets" instance=ExtResource("2")]
+position = Vector2(150, 600)
+heist_type = "fence"
+district = "docks"
+base_payout = 0
+heat_gain = 0
+
+[node name="Hideout_Suburbs" type="Node2D" parent="WorldObjects" instance=ExtResource("3")]
+position = Vector2(600, 600)
+
+[node name="DistrictMarkers" type="Node2D" parent="WorldObjects"]
+
+[node name="Player" type="Node2D" parent="." instance=ExtResource("1")]
+position = Vector2(640, 360)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("4")
+
+[node name="PauseMenu" type="Control" parent="."]
+script = ExtResource("5")
+visible = false
+anchors_preset = 15
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="HeistUI" type="Control" parent="."]
+script = ExtResource("6")
+visible = false
+anchors_preset = 15
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="InventoryUI" type="Control" parent="."]
+script = ExtResource("7")
+visible = false
+anchors_preset = 15
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="HideoutUI" type="Control" parent="."]
+script = ExtResource("8")
+visible = false
+anchors_preset = 15
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="NotificationContainer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NotificationContainer"]
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 420.0
+offset_bottom = 220.0
